@@ -59,9 +59,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        working-directory: apps/workers
+    env:
+      npm_config_script_shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/install-dependencies
@@ -70,11 +69,13 @@ jobs:
         env:
           SITE_ORIGIN: https://ci.example.org
         run: |
-          if pnpm dry-run; then exit 1; fi
-          node --input-type=module -e "import fs from 'node:fs';import { randomUUID } from 'node:crypto';const file='wrangler.jsonc';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('00000000-0000-0000-0000-000000000000',randomUUID()))"
-          if env -u SITE_ORIGIN pnpm dry-run; then exit 1; fi
-          pnpm dry-run
-      - run: pnpm test:workers
+          if pnpm --filter ./apps/workers run dry-run; then exit 1; fi
+          node --input-type=module -e "import fs from 'node:fs';import { randomUUID } from 'node:crypto';const file='apps/workers/wrangler.jsonc';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('00000000-0000-0000-0000-000000000000',randomUUID()))"
+          if env -u SITE_ORIGIN pnpm --filter ./apps/workers run dry-run; then exit 1; fi
+          pnpm --filter ./apps/workers run dry-run
+      - name: Run Workers tests
+        shell: bash
+        run: pnpm --filter ./apps/workers run test:workers
 
   frontend-test-e2e:
     name: Frontend E2E test
