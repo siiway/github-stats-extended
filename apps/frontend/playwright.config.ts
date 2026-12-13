@@ -76,7 +76,7 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: "pnpm run dev",
+    command: "bun run dev",
     url: baseURL,
     reuseExistingServer: !process.env["CI"],
     env: {

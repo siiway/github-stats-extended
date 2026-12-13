@@ -2,7 +2,7 @@
 
 ## Local Development
 
-You can either build and run the whole project via Docker, or build and run the components individually via pnpm.
+You can either build and run the whole project via Docker, or build and run the components individually via Bun.
 
 ### via Docker
 
@@ -11,18 +11,18 @@ docker build -f Dockerfile.vercel -t github-stats-extended .
 docker run -p 9000:80 --env-file apps/backend/.env github-stats-extended
 ```
 
-### via pnpm
+### via Bun
 
 First install all dependencies:
 
 ```bash
-pnpm install
+bun install
 ```
 
 To run the frontend dev server:
 
 ```bash
-pnpm run dev:frontend
+bun run dev:frontend
 ```
 
 The frontend attempts to load stats cards from the backend in several places. To make this work locally, run the backend dev server in a separate terminal.
@@ -30,8 +30,8 @@ The frontend attempts to load stats cards from the backend in several places. To
 To run the backend dev server:
 
 ```bash
-pnpm run build:packages
-pnpm run dev:backend
+bun run build:packages
+bun run dev:backend
 ```
 
 ### Environment Variables
@@ -43,10 +43,10 @@ If you need the frontend's OAuth login flow to work locally, replace the `__OAUT
 ## Tests
 
 ```bash
-pnpm run lint           # eslint
-pnpm run typecheck      # tsc
-pnpm run format:check   # prettier
-pnpm run test           # unit tests
+bun run lint           # eslint
+bun run typecheck      # tsc
+bun run format:check   # prettier
+bun run test           # unit tests
 ```
 
 The **Backend E2E test** in CI compares the cards your branch renders against the ones served by the preview deployment, which is still on the last commit merged to master.
@@ -56,8 +56,8 @@ It's marked `continue-on-error`, so it won't block your PR, but do open it and c
 If the change to card markup was intentional, update the snapshots:
 
 ```bash
-pnpm --filter ./packages/core/ run test:update:snapshot
-pnpm --filter ./apps/backend/ run test:update:snapshot
+bun run --filter=./packages/core test:update:snapshot
+bun run --filter=./apps/backend test:update:snapshot
 ```
 
 ## GraphQL Queries
@@ -67,10 +67,10 @@ and their TypeScript types are generated from GitHub's published schema into `pa
 Those generated files are committed, so if you change a query, regenerate them and include the result in your PR:
 
 ```bash
-pnpm --filter ./packages/core/ run generate-graphql-types
+bun run --filter=./packages/core generate-graphql-types
 ```
 
-CI runs `pnpm --filter ./packages/core/ run check-graphql-types`, which fails if the committed types no longer match the queries.
+CI runs `bun run --filter=./packages/core check-graphql-types`, which fails if the committed types no longer match the queries.
 Never edit the generated files by hand — change the `.graphql` file and regenerate.
 
 ## Themes Contribution

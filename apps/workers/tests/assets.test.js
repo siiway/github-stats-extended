@@ -8,7 +8,9 @@ test("Wrangler serves the Wizard, nested docs and static files on the API origin
   const worker = await unstable_dev(
     fileURLToPath(new URL("../src/index.js", import.meta.url)),
     {
-      config: fileURLToPath(new URL("../wrangler.jsonc", import.meta.url)),
+      config: fileURLToPath(
+        new URL("../../../wrangler.jsonc", import.meta.url),
+      ),
       local: true,
       persist: false,
       port: 0,

@@ -39,16 +39,16 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Build packages
-        run: pnpm run build:packages
+        run: bun run build:packages
 
       - name: Build frontend
-        run: pnpm run build:frontend
+        run: bun run build:frontend
 
       - name: Run tests
-        run: pnpm run test
+        run: bun run test
 
       - name: Run benchmarks
-        run: pnpm --filter ./apps/backend/ run bench
+        run: bun run --filter=./apps/backend bench
 
   workers:
     name: Workers on ${{ matrix.os }}
@@ -59,8 +59,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    env:
-      npm_config_script_shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/install-dependencies
@@ -69,13 +67,13 @@ jobs:
         env:
           SITE_ORIGIN: https://ci.example.org
         run: |
-          if pnpm --filter ./apps/workers run dry-run; then exit 1; fi
-          node --input-type=module -e "import fs from 'node:fs';import { randomUUID } from 'node:crypto';const file='apps/workers/wrangler.jsonc';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('00000000-0000-0000-0000-000000000000',randomUUID()))"
-          if env -u SITE_ORIGIN pnpm --filter ./apps/workers run dry-run; then exit 1; fi
-          pnpm --filter ./apps/workers run dry-run
+          if bun run --filter=./apps/workers dry-run; then exit 1; fi
+          node --input-type=module -e "import fs from 'node:fs';import { randomUUID } from 'node:crypto';const file='wrangler.jsonc';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('00000000-0000-0000-0000-000000000000',randomUUID()))"
+          if env -u SITE_ORIGIN bun run --filter=./apps/workers dry-run; then exit 1; fi
+          bun run --filter=./apps/workers dry-run
       - name: Run Workers tests
         shell: bash
-        run: pnpm --filter ./apps/workers run test:workers
+        run: bun run --filter=./apps/workers test:workers
 
   frontend-test-e2e:
     name: Frontend E2E test
@@ -95,20 +93,20 @@ jobs:
         uses: ./.github/actions/install-dependencies
 
       - name: Build packages
-        run: pnpm run build:packages
+        run: bun run build:packages
 
       # Only install chromium since it is the only browser enabled in
       # apps/frontend/playwright.config.ts. Update this if more projects are added.
       - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: pnpm --filter ./apps/frontend/ run test:e2e
+        run: bun run --filter=./apps/frontend test:e2e
 
       - name: Run Workers Wizard Playwright tests
         env:
           PUBLIC_WORKERS: "true"
-        run: pnpm --filter ./apps/frontend/ run test:e2e workers-preview.spec.ts
+        run: bun run --filter=./apps/frontend test:e2e workers-preview.spec.ts
 
   backend-test-e2e:
     name: Backend E2E test
@@ -132,10 +130,10 @@ jobs:
         uses: ./.github/actions/install-dependencies
 
       - name: Build packages
-        run: pnpm run build:packages
+        run: bun run build:packages
 
       - name: Run backend end-to-end tests
-        run: pnpm --filter ./apps/backend/ run test:e2e
+        run: bun run --filter=./apps/backend test:e2e
 
   docker:
     permissions:
@@ -161,19 +159,19 @@ jobs:
         uses: ./.github/actions/install-dependencies
 
       - name: Format
-        run: pnpm run format:check
+        run: bun run format:check
 
       - name: Lint
-        run: pnpm run lint
+        run: bun run lint
 
       - name: Lint (knip)
-        run: pnpm run lint:knip
+        run: bun run lint:knip
 
       - name: Lint (deduped deps)
-        run: pnpm run lint:deps
+        run: bun run lint:deps
 
       - name: Lint (generated GraphQL types)
-        run: pnpm --filter ./packages/core/ run check-graphql-types
+        run: bun run --filter=./packages/core check-graphql-types
 
       - name: Typecheck
-        run: pnpm run typecheck
+        run: bun run typecheck

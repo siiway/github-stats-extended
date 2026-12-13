@@ -11,7 +11,7 @@ import { rehypeCardImages } from "./src/plugins/rehypeCardImages.js";
 
 const base = "/frontend";
 
-// `pnpm dev:backend` serves the card endpoints; override to point at another instance.
+// `bun run dev:backend` serves the card endpoints; override to point at another instance.
 const BACKEND_ORIGIN = process.env.BACKEND_ORIGIN ?? "http://localhost:9000";
 
 /*
@@ -111,7 +111,7 @@ export default defineConfig({
       tailwindcss(),
 
       // The e2e run sets `STUB_CARD_API`: answer the card endpoints here rather than
-      // proxy them to a `pnpm dev:backend` that is not running.
+      // proxy them to a `bun run dev:backend` that is not running.
       !!process.env.STUB_CARD_API && {
         name: "stub-card-api",
         // In `configureServer`'s body, so it runs ahead of Vite's proxy middleware.
@@ -132,7 +132,7 @@ export default defineConfig({
     ],
     /*
      * On Vercel the same deployment serves `/api` and `/frontend`, so the docs can reference cards by root-relative path.
-     * Locally the two are separate servers, so forward `/api` to `pnpm dev:backend` to keep those paths working.
+     * Locally the two are separate servers, so forward `/api` to `bun run dev:backend` to keep those paths working.
      */
     server: { proxy: { "/api": BACKEND_ORIGIN } },
     resolve: {

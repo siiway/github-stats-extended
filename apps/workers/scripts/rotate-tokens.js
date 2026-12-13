@@ -7,7 +7,7 @@ import { AccessTokenCipher } from "../src/token-encryption.js";
 
 const { values } = parseArgs({
   options: {
-    config: { type: "string", default: "wrangler.jsonc" },
+    config: { type: "string", default: "../../wrangler.jsonc" },
     remote: { type: "boolean", default: false },
     "dry-run": { type: "boolean", default: false },
     apply: { type: "boolean", default: false },

@@ -257,7 +257,7 @@ if (checkOnly) {
 
   if (outdated.length > 0) {
     const files = outdated.map((file) => `  ${file}`).join("\n");
-    const message = `GraphQL types are out of date:\n${files}\n\nRun \`pnpm --filter ./packages/core/ run generate-graphql-types\`.`;
+    const message = `GraphQL types are out of date:\n${files}\n\nRun \`bun run --filter=./packages/core generate-graphql-types\`.`;
     console.error(message);
     process.exit(1);
   }

@@ -21,13 +21,13 @@ jobs:
 
       - name: Verify core package
         run: |
-          pnpm --filter @stats-organization/github-readme-stats-core run typecheck
-          pnpm test
-          pnpm build:packages
-          pnpm --filter @stats-organization/github-readme-stats-core pack --dry-run
+          bun run --filter=@stats-organization/github-readme-stats-core typecheck
+          bun run test
+          bun run build:packages
+          cd packages/core && bun pm pack --dry-run
 
       - name: Publish core package to npm
-        run: pnpm --filter @stats-organization/github-readme-stats-core publish --provenance --access public --no-git-checks
+        run: bun publish --access public
 
   docker:
     permissions:

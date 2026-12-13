@@ -1,6 +1,6 @@
 {
   "name": "github-stats-extended",
-  "main": "src/index.js",
+  "main": "apps/workers/src/index.js",
   "compatibility_date": "2026-01-01",
   "compatibility_flags": ["nodejs_als"],
   "keep_vars": true,
@@ -8,11 +8,11 @@
     // "SITE_ORIGIN": "https://stats.example.com",
     // "OAUTH_CLIENT_ID": "your GitHub OAuth application client ID",
     // "OAUTH_REDIRECT_URI": "https://stats.example.com/frontend",
-    // "PUBLIC_ONLY_PATS": "true" // Only when every instance PAT is public-only.
+    // "PUBLIC_ONLY_PATS": "true"
   },
   "version_metadata": { "binding": "VERSION" },
   "assets": {
-    "directory": "build/assets",
+    "directory": "apps/workers/build/assets",
     "binding": "ASSETS",
     "not_found_handling": "none",
     "run_worker_first": ["/", "/api", "/api/*"]
@@ -21,9 +21,8 @@
     {
       "binding": "DB",
       "database_name": "github-stats-extended",
-      // Local migration configuration. Set the actual D1 UUID before deployment.
       "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
+      "migrations_dir": "apps/workers/migrations"
     }
   ]
 }

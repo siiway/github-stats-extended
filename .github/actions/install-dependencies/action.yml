@@ -1,7 +1,7 @@
-name: Setup Node.js + PNPM and install Dependencies
+name: Setup Node.js + Bun and install Dependencies
 description: |
   This is a composite GitHub Action that:
-  - Sets up pnpm package manager
+  - Sets up Bun package manager
   - Configures Node.js environment
   - Installs project dependencies with caching
 
@@ -13,8 +13,10 @@ runs:
   using: composite
 
   steps:
-    - name: Install pnpm
-      uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093 # v6.0.8
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: "package.json"
 
     - name: Setup Node.js (via input)
       if: ${{ inputs.node-version }}
@@ -32,15 +34,6 @@ runs:
         package-manager-cache: false
         registry-url: "https://registry.npmjs.org"
 
-    # pnpm/action-setup's Windows pnpm.cmd shim points at an extensionless
-    # binary, so nested `pnpm` calls inside package scripts (run via cmd)
-    # fail with "is not recognized as an internal or external command".
-    # Run scripts through Git Bash instead, which resolves the unix shim.
-    - name: Use bash for pnpm scripts on Windows
-      if: runner.os == 'Windows'
-      shell: bash
-      run: echo 'script-shell=C:/Program Files/Git/bin/bash.exe' >> .npmrc
-
     - name: Install Dependencies
       shell: bash
-      run: pnpm install --frozen-lockfile
+      run: bun install --frozen-lockfile

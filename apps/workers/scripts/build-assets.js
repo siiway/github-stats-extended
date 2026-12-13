@@ -9,9 +9,8 @@ import { unstable_readConfig } from "wrangler";
 const worker = fileURLToPath(new URL("..", import.meta.url));
 const frontend = path.resolve(worker, "../frontend");
 const assets = path.join(worker, "build/assets");
-const config = unstable_readConfig({
-  config: path.join(worker, "wrangler.jsonc"),
-});
+const configPath = path.resolve(worker, "../..", "wrangler.jsonc");
+const config = unstable_readConfig({ config: configPath });
 const production = process.argv.includes("--production");
 const origin = process.env.SITE_ORIGIN || config.vars?.SITE_ORIGIN;
 if (production) {

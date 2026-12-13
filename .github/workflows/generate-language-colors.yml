@@ -31,7 +31,7 @@ jobs:
         uses: ./.github/actions/install-dependencies
 
       - name: Run update-languages-json.js script
-        run: pnpm --filter ./packages/core/ run generate-language-colors
+        run: bun run --filter=./packages/core generate-language-colors
 
       - name: Create Pull Request if upstream language file is changed
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1

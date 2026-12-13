@@ -24,6 +24,12 @@ apps/frontend/.astro
 build
 *.tsbuildinfo
 
+# Wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+wrangler.rotation.jsonc
+
 # IDE
 .idea/
 .vscode/*

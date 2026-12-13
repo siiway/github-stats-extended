@@ -6,13 +6,13 @@
     "typecheck": "tsc -p tsconfig.json",
     "build": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js",
     "build:assets": "node scripts/build-assets.js",
-    "dev": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js && wrangler dev --local",
-    "dry-run": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js --production && wrangler deploy --dry-run --outdir build/worker",
+    "dev": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js && wrangler dev --local --config ../../wrangler.jsonc",
+    "dry-run": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js --production && wrangler deploy --dry-run --outdir build/worker --config ../../wrangler.jsonc",
     "rotate-tokens": "node scripts/rotate-tokens.js",
     "test:d1": "node --test tests/database.test.js",
     "test:workers": "node --test tests/*.test.js",
     "build:production": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js --production",
-    "deploy": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js --production && wrangler deploy --dry-run --outdir build/worker && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "deploy": "node ../../node_modules/typescript/bin/tsc -p ../../packages/core/tsconfig.build.json && node scripts/build-assets.js --production && wrangler deploy --dry-run --outdir build/worker --config ../../wrangler.jsonc && wrangler d1 migrations apply DB --remote --config ../../wrangler.jsonc && wrangler deploy --config ../../wrangler.jsonc",
     "lint": "eslint \"{src,scripts,tests}/**/*.js\""
   },
   "dependencies": {

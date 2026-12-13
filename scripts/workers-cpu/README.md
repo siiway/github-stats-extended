@@ -1,9 +1,9 @@
 # Local Workers CPU spike
 
-From the repository root, use Node 24, the pinned pnpm version, and Python 3 on macOS or Linux.
+From the repository root, use Node 24, Bun, and Python 3 on macOS or Linux.
 
 ```sh
-pnpm install --frozen-lockfile
+bun install --frozen-lockfile
 apps/workers/node_modules/.bin/esbuild scripts/workers-cpu/card.js scripts/workers-cpu/fixtures.js --bundle --platform=browser --format=esm --outdir=scripts/workers-cpu/build
 python3 scripts/workers-cpu/measure.py
 ```
