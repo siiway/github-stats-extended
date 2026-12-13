@@ -97,7 +97,7 @@ This limits the scope of commits to public repositories only.
 
 ### Self-hosting on Cloudflare Workers
 
-Build the frontend with your instance origin and deploy the Worker with Wrangler. D1 stores OAuth accounts and resumable calculations. The deployment guide covers first deployment, D1 migrations, GitHub OAuth and updates. [Cloudflare Workers setup](https://github.com/advan10/github-stats-extended/blob/master/docs/cloudflare-workers.md)
+One Worker serves the cards, Wizard and documentation. D1 stores OAuth accounts and resumable calculations. The repository-root [`wrangler.jsonc`](https://github.com/siiway/github-stats-extended/blob/master/wrangler.jsonc) drives the deployment, and the [self-hosting guide](https://github.com/siiway/github-stats-extended/blob/master/docs/self-hosting.md) covers first deployment, D1 migrations, GitHub OAuth and updates.
 
 ### Self-hosting via Docker
 
@@ -163,7 +163,7 @@ Keep it in the Vercel environment variables, not in the database. If it is lost,
 Existing tokens are encrypted on the user's next login. To encrypt them now, redeploy with the key set, then run against the same database (exits non-zero if a token cannot be read):
 
 ```sh
-POSTGRES_URL=… TOKEN_ENCRYPTION_KEY=… pnpm --filter ./apps/backend run encrypt-access-tokens
+POSTGRES_URL=… TOKEN_ENCRYPTION_KEY=… bun run --filter=./apps/backend encrypt-access-tokens
 ```
 
 :::tip[Rotating the key]

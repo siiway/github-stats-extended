@@ -34,7 +34,7 @@ Copy and paste this into your markdown, then change the `?username=` value to yo
 
 As a more comfortable alternative, use the [card wizard](https://github-stats-extended.vercel.app/frontend) to configure your card visually. Then copy the generated markdown into your [GitHub profile README](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme#adding-a-profile-readme).
 
-To host the card endpoints and the Wizard on one domain, see the [Cloudflare Workers and D1 guide](docs/cloudflare-workers.md) or the [Docker and Vercel deployment guide](https://github-stats-extended.vercel.app/frontend/docs/deploy/).
+To host the card endpoints and the Wizard on one domain, see the [self-hosting guide](docs/self-hosting.md), or the [Docker and Vercel deployment guide](https://github-stats-extended.vercel.app/frontend/docs/deploy/).
 
 ## Migration from github-readme-stats
 
