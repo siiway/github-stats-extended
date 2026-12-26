@@ -46,7 +46,7 @@ const parseFetchMultiPageStars = (value: string | undefined): number => {
  */
 const parsePATsFromEnv = (env: Env): Array<PersonalAccessToken> => {
   return Object.keys(env)
-    .filter((key) => /PAT_\d*$/.exec(key))
+    .filter((key) => /^PAT_/.exec(key))
     .map((name) => ({
       name,
       value: env[name] ?? "",

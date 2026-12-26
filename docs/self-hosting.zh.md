@@ -4,7 +4,7 @@
 
 ## 获取 GitHub 令牌
 
-卡片通过 GitHub Personal Access Token 生成。部署前先创建一个；之后可以添加更多（`PAT_1`、`PAT_2`…），服务器会轮换使用以分散速率限制。
+卡片通过 GitHub Personal Access Token 生成。部署前先创建一个；之后可以添加更多，服务器会轮换使用以分散速率限制。任何以 `PAT_` 开头的变量名都会被识别，所以可以按令牌所属账号命名（`PAT_1`、`PAT_2`、`PAT_wyf9`…）。
 
 ### Classic 令牌
 
@@ -54,7 +54,7 @@ bun run --filter=./apps/workers dev
 PAT_1=ghp_your_token
 ```
 
-额外令牌依次命名为 `PAT_2`、`PAT_3` 等。本地 OAuth 需要注册回调为 Wrangler 地址加 `/frontend` 的 GitHub OAuth 应用，并把同一地址填入 `OAUTH_REDIRECT_URI`。
+额外令牌使用任意 `PAT_` 前缀即可，例如 `PAT_2`、`PAT_wyf9`。本地 OAuth 需要注册回调为 Wrangler 地址加 `/frontend` 的 GitHub OAuth 应用，并把同一地址填入 `OAUTH_REDIRECT_URI`。
 
 执行 `bun run --filter=./apps/workers test:workers` 运行本地 workerd、D1、缓存和静态资源测试。
 
@@ -80,7 +80,7 @@ PAT_1=ghp_your_token
    bunx --cwd apps/workers wrangler secret put PAT_1
    ```
 
-   额外令牌依次使用 `PAT_2`、`PAT_3` 等。
+   额外令牌使用任意 `PAT_` 前缀即可，例如 `PAT_2`、`PAT_wyf9`。
 
 7. 启用账号功能需要注册回调为正式域名加 `/frontend` 的 GitHub OAuth 应用，把客户端 ID 和回调地址写入 `wrangler.jsonc` 的 vars，再存储密钥和令牌加密密钥：
 
@@ -186,24 +186,24 @@ Vercel 上任何环境变量改动都需要重新部署，不会影响之前的�
 
 Workers 目标从 `wrangler.jsonc`（公开 vars）和 Wrangler secrets（敏感值）读取绑定。Docker 与 Vercel 从进程环境读取同名变量。
 
-| 名称                                                           | 作用                                                                   | 取值                                            |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------- |
-| `PAT_1`、`PAT_2`…                                              | 实例用于生成卡片的 GitHub 令牌，按请求轮换                             | 有效 GitHub PAT（必需）                         |
-| `PUBLIC_ONLY_PATS`                                             | 所有实例令牌都只能读公开数据时允许共享缓存                             | `"true"` 或不设置                               |
-| `SITE_ORIGIN`                                                  | 构建站点、sitemap 和 OAuth 使用的正式域名，生产要求 HTTPS              | 裸域名，如 `https://stats.example.com`          |
-| `OAUTH_CLIENT_ID`、`OAUTH_CLIENT_SECRET`、`OAUTH_REDIRECT_URI` | 公开/私有登录、降级与撤销授权。回调为 `SITE_ORIGIN` + `/frontend`      | GitHub OAuth 应用设置                           |
-| `TOKEN_ENCRYPTION_KEY`                                         | 用 AES-256-GCM 加密存储的令牌。第一个密钥加密，所有密钥都能解密        | 一个或多个 32 字节密钥，base64 或 hex，逗号分隔 |
-| `WHITELIST`                                                    | 限制可访问实例的 GitHub 用户名                                         | 逗号分隔的用户名                                |
-| `GIST_WHITELIST`                                               | 限制可请求的 Gist ID                                                   | 逗号分隔的 Gist ID                              |
-| `EXCLUDE_REPO`                                                 | 从统计与语言卡片中隐藏的仓库                                           | 逗号分隔的仓库名                                |
-| `FETCH_MULTI_PAGE_STARS`                                       | 抓取全部星标分页（`true`）、指定页数，默认一页                         | `true`、`false` 或正整数                        |
-| `CACHE_SECONDS`                                                | 覆盖卡片缓存时长，0 关闭缓存                                           | 正整数或 `0`                                    |
-| `UPSTREAM_TIMEOUT_MS`                                          | 单次上游请求（含重定向）的超时                                         | 1–60000 的整数，默认 `15000`                    |
-| `PORT`                                                         | 仅 Docker：Express 监听端口。镜像默认 `80`，容器外默认 `9000`          | 端口号                                          |
-| `POSTGRES_URL`                                                 | 仅 Docker/Vercel：存储卡片的 PostgreSQL 连接串                         | `postgres://user:pass@host/db`                  |
-| `UPDATE_AFTER_HOURS`                                           | 仅 Docker/Vercel：已存卡片在多少小时后主动刷新，默认 11                | 任意数值                                        |
-| `DELETE_AFTER_HOURS`                                           | 仅 Docker/Vercel：多少小时无人请求后停止刷新，默认 192（8 天）         | 任意数值                                        |
-| `REPEAT_BASE_URL`                                              | 仅 Docker/Vercel：卡片请求域名，用于主动刷新，默认 `VERCEL_BRANCH_URL` | 主机名                                          |
+| 名称                                                           | 作用                                                                                                 | 取值                                            |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `PAT_*`                                                        | 实例用于生成卡片的 GitHub 令牌，任何以 `PAT_` 开头的名字都会生效，如 `PAT_1`、`PAT_wyf9`，按请求轮换 | 有效 GitHub PAT（必需）                         |
+| `PUBLIC_ONLY_PATS`                                             | 所有实例令牌都只能读公开数据时允许共享缓存                                                           | `"true"` 或不设置                               |
+| `SITE_ORIGIN`                                                  | 构建站点、sitemap 和 OAuth 使用的正式域名，生产要求 HTTPS                                            | 裸域名，如 `https://stats.example.com`          |
+| `OAUTH_CLIENT_ID`、`OAUTH_CLIENT_SECRET`、`OAUTH_REDIRECT_URI` | 公开/私有登录、降级与撤销授权。回调为 `SITE_ORIGIN` + `/frontend`                                    | GitHub OAuth 应用设置                           |
+| `TOKEN_ENCRYPTION_KEY`                                         | 用 AES-256-GCM 加密存储的令牌。第一个密钥加密，所有密钥都能解密                                      | 一个或多个 32 字节密钥，base64 或 hex，逗号分隔 |
+| `WHITELIST`                                                    | 限制可访问实例的 GitHub 用户名                                                                       | 逗号分隔的用户名                                |
+| `GIST_WHITELIST`                                               | 限制可请求的 Gist ID                                                                                 | 逗号分隔的 Gist ID                              |
+| `EXCLUDE_REPO`                                                 | 从统计与语言卡片中隐藏的仓库                                                                         | 逗号分隔的仓库名                                |
+| `FETCH_MULTI_PAGE_STARS`                                       | 抓取全部星标分页（`true`）、指定页数，默认一页                                                       | `true`、`false` 或正整数                        |
+| `CACHE_SECONDS`                                                | 覆盖卡片缓存时长，0 关闭缓存                                                                         | 正整数或 `0`                                    |
+| `UPSTREAM_TIMEOUT_MS`                                          | 单次上游请求（含重定向）的超时                                                                       | 1–60000 的整数，默认 `15000`                    |
+| `PORT`                                                         | 仅 Docker：Express 监听端口。镜像默认 `80`，容器外默认 `9000`                                        | 端口号                                          |
+| `POSTGRES_URL`                                                 | 仅 Docker/Vercel：存储卡片的 PostgreSQL 连接串                                                       | `postgres://user:pass@host/db`                  |
+| `UPDATE_AFTER_HOURS`                                           | 仅 Docker/Vercel：已存卡片在多少小时后主动刷新，默认 11                                              | 任意数值                                        |
+| `DELETE_AFTER_HOURS`                                           | 仅 Docker/Vercel：多少小时无人请求后停止刷新，默认 192（8 天）                                       | 任意数值                                        |
+| `REPEAT_BASE_URL`                                              | 仅 Docker/Vercel：卡片请求域名，用于主动刷新，默认 `VERCEL_BRANCH_URL`                               | 主机名                                          |
 
 ## 保持 fork 同步
 

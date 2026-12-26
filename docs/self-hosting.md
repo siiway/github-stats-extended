@@ -4,7 +4,7 @@ Three ways to run your own instance: Cloudflare Workers, Docker, or Vercel. Work
 
 ## Get a GitHub token
 
-Cards are generated with GitHub Personal Access Tokens. Create one before you deploy; you can add more later (`PAT_1`, `PAT_2`, …) and the server rotates through them to spread rate limits.
+Cards are generated with GitHub Personal Access Tokens. Create one before you deploy; you can add more later and the server rotates through them to spread rate limits. Any binding whose name starts with `PAT_` counts, so name tokens after the account that owns them (`PAT_1`, `PAT_2`, `PAT_wyf9`, …).
 
 ### Classic token
 
@@ -54,7 +54,7 @@ Guest previews use fixtures. For live GitHub cards, create an ignored `apps/work
 PAT_1=ghp_your_token
 ```
 
-Number extra tokens `PAT_2`, `PAT_3`, and so on. For local OAuth, register a GitHub OAuth app whose callback is the Wrangler origin plus `/frontend`, and put that same URL in `OAUTH_REDIRECT_URI`.
+Extra tokens can use any `PAT_` prefix, for example `PAT_2` or `PAT_wyf9`. For local OAuth, register a GitHub OAuth app whose callback is the Wrangler origin plus `/frontend`, and put that same URL in `OAUTH_REDIRECT_URI`.
 
 Run `bun run --filter=./apps/workers test:workers` for the local workerd, D1, cache and asset tests.
 
@@ -80,7 +80,7 @@ Run `bun run --filter=./apps/workers test:workers` for the local workerd, D1, ca
    bunx --cwd apps/workers wrangler secret put PAT_1
    ```
 
-   Repeat with `PAT_2`, `PAT_3`, … for extra tokens.
+   Repeat with `PAT_2`, `PAT_wyf9`, … for extra tokens.
 
 7. To enable accounts, register a GitHub OAuth app with the canonical origin plus `/frontend` as its callback. Put the client ID and redirect URI in `wrangler.jsonc` vars, then store the secret and the token encryption key:
 
@@ -186,24 +186,24 @@ Any environment change requires a redeploy on Vercel; it does not apply retroact
 
 The Workers target reads bindings from `wrangler.jsonc` (public vars) and Wrangler secrets (sensitive values). Docker and Vercel read the same names from the process environment.
 
-| Name                                                           | Purpose                                                                                                                | Values                                                   |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `PAT_1`, `PAT_2`, …                                            | GitHub tokens the instance uses for cards. Rotated per request.                                                        | A valid GitHub PAT (required)                            |
-| `PUBLIC_ONLY_PATS`                                             | Allows shared caching when every instance token can only read public data.                                             | `"true"` or unset                                        |
-| `SITE_ORIGIN`                                                  | Canonical origin used for the built site, sitemap and OAuth. Production requires HTTPS.                                | A bare origin, e.g. `https://stats.example.com`          |
-| `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`, `OAUTH_REDIRECT_URI` | Public/private login, downgrade and grant revocation. The redirect URI is `SITE_ORIGIN` + `/frontend`.                 | GitHub OAuth app settings                                |
-| `TOKEN_ENCRYPTION_KEY`                                         | Encrypts stored tokens with AES-256-GCM. The first key encrypts, all keys decrypt.                                     | One or more 32-byte keys, base64 or hex, comma-separated |
-| `WHITELIST`                                                    | Restricts which GitHub usernames may use the instance.                                                                 | Comma-separated usernames                                |
-| `GIST_WHITELIST`                                               | Restricts which Gist IDs may be requested.                                                                             | Comma-separated Gist IDs                                 |
-| `EXCLUDE_REPO`                                                 | Hides repositories from stats and top languages cards.                                                                 | Comma-separated repository names                         |
-| `FETCH_MULTI_PAGE_STARS`                                       | Fetches every star page (`true`), a page count, or one page by default.                                                | `true`, `false` or a positive integer                    |
-| `CACHE_SECONDS`                                                | Overrides the card cache duration. Zero disables caching.                                                              | A positive integer or `0`                                |
-| `UPSTREAM_TIMEOUT_MS`                                          | Timeout for a single upstream attempt, including redirects.                                                            | Integer 1–60000, default `15000`                         |
-| `PORT`                                                         | Docker only: port the Express server listens on. The image defaults to `80`; outside Docker the default is `9000`.     | A port number                                            |
-| `POSTGRES_URL`                                                 | Docker/Vercel only: PostgreSQL connection string for stored cards.                                                     | `postgres://user:pass@host/db`                           |
-| `UPDATE_AFTER_HOURS`                                           | Docker/Vercel only: hours before a stored card is proactively regenerated. Defaults to 11.                             | Any number                                               |
-| `DELETE_AFTER_HOURS`                                           | Docker/Vercel only: hours without a user request before regeneration stops. Defaults to 192 (8 days).                  | Any number                                               |
-| `REPEAT_BASE_URL`                                              | Docker/Vercel only: domain cards are requested from, used for proactive regeneration. Defaults to `VERCEL_BRANCH_URL`. | A hostname                                               |
+| Name                                                           | Purpose                                                                                                                                          | Values                                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `PAT_*`                                                        | GitHub tokens the instance uses for cards. Every binding whose name starts with `PAT_` is used, e.g. `PAT_1` or `PAT_wyf9`. Rotated per request. | A valid GitHub PAT (required)                            |
+| `PUBLIC_ONLY_PATS`                                             | Allows shared caching when every instance token can only read public data.                                                                       | `"true"` or unset                                        |
+| `SITE_ORIGIN`                                                  | Canonical origin used for the built site, sitemap and OAuth. Production requires HTTPS.                                                          | A bare origin, e.g. `https://stats.example.com`          |
+| `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`, `OAUTH_REDIRECT_URI` | Public/private login, downgrade and grant revocation. The redirect URI is `SITE_ORIGIN` + `/frontend`.                                           | GitHub OAuth app settings                                |
+| `TOKEN_ENCRYPTION_KEY`                                         | Encrypts stored tokens with AES-256-GCM. The first key encrypts, all keys decrypt.                                                               | One or more 32-byte keys, base64 or hex, comma-separated |
+| `WHITELIST`                                                    | Restricts which GitHub usernames may use the instance.                                                                                           | Comma-separated usernames                                |
+| `GIST_WHITELIST`                                               | Restricts which Gist IDs may be requested.                                                                                                       | Comma-separated Gist IDs                                 |
+| `EXCLUDE_REPO`                                                 | Hides repositories from stats and top languages cards.                                                                                           | Comma-separated repository names                         |
+| `FETCH_MULTI_PAGE_STARS`                                       | Fetches every star page (`true`), a page count, or one page by default.                                                                          | `true`, `false` or a positive integer                    |
+| `CACHE_SECONDS`                                                | Overrides the card cache duration. Zero disables caching.                                                                                        | A positive integer or `0`                                |
+| `UPSTREAM_TIMEOUT_MS`                                          | Timeout for a single upstream attempt, including redirects.                                                                                      | Integer 1–60000, default `15000`                         |
+| `PORT`                                                         | Docker only: port the Express server listens on. The image defaults to `80`; outside Docker the default is `9000`.                               | A port number                                            |
+| `POSTGRES_URL`                                                 | Docker/Vercel only: PostgreSQL connection string for stored cards.                                                                               | `postgres://user:pass@host/db`                           |
+| `UPDATE_AFTER_HOURS`                                           | Docker/Vercel only: hours before a stored card is proactively regenerated. Defaults to 11.                                                       | Any number                                               |
+| `DELETE_AFTER_HOURS`                                           | Docker/Vercel only: hours without a user request before regeneration stops. Defaults to 192 (8 days).                                            | Any number                                               |
+| `REPEAT_BASE_URL`                                              | Docker/Vercel only: domain cards are requested from, used for proactive regeneration. Defaults to `VERCEL_BRANCH_URL`.                           | A hostname                                               |
 
 ## Keeping a fork current
 

@@ -25,6 +25,27 @@ test("native Wrangler vars reach core and invalid allowlists are reported", asyn
   );
 });
 
+test("named PAT secrets are bound while unrelated bindings stay out of core", async () => {
+  await runWithBindings(
+    {
+      PAT_1: "first",
+      PAT_wyf9: "second",
+      PAT_team_backup: "third",
+      PUBLIC_ONLY_PATS: "true",
+      DB: { prepare() {} },
+      ASSETS: { fetch() {} },
+      NOT_A_PAT_wyf9: "ignored",
+    },
+    async ({ config }) => {
+      assert.deepEqual(
+        config.pats.map((pat) => pat.name),
+        ["PAT_1", "PAT_wyf9", "PAT_team_backup"],
+      );
+      assert.equal(config.pats[1]?.value, "second");
+    },
+  );
+});
+
 test("GitHub search rotates on rate limiting and preserves ordinary 403s", async (t) => {
   const credentials = [];
   const responses = [

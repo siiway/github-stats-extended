@@ -238,7 +238,7 @@ export function runWithBindings(env, callback) {
       Object.entries(env).filter(
         ([name, value]) =>
           typeof value === "string" &&
-          (/^PAT_\d+$/.test(name) ||
+          (/^PAT_/.test(name) ||
             [
               "WHITELIST",
               "GIST_WHITELIST",

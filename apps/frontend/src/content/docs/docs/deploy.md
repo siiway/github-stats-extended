@@ -207,8 +207,8 @@ GitHub Stats Extended provides several environment variables that can be used to
   </thead>
   <tbody>
     <tr>
-      <td><code>PAT_1</code></td>
-      <td>Your GitHub Personal Access Token. You can add multiple tokens as <code>PAT_1</code>, <code>PAT_2</code>, <code>PAT_3</code>, etc. The server rotates through them to spread the API rate limit across all tokens.</td>
+      <td><code>PAT_*</code></td>
+      <td>Your GitHub Personal Access Token. Every environment variable whose name starts with <code>PAT_</code> is used, so you can add multiple tokens as <code>PAT_1</code>, <code>PAT_2</code>, or named after their accounts like <code>PAT_wyf9</code>. The server rotates through them to spread the API rate limit across all tokens.</td>
       <td>A valid GitHub PAT (required)</td>
     </tr>
     <tr>
